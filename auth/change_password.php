@@ -43,7 +43,7 @@ if (!password_verify($oldPassword, $user['password'])) {
 
 // Update password
 $hashedNew = password_hash($newPassword, PASSWORD_BCRYPT);
-$stmt = $conn->prepare("UPDATE users SET password = ?, updated_at = GETDATE() WHERE id = ?");
+$stmt = $conn->prepare("UPDATE users SET password = ?, updated_at = NOW() WHERE id = ?");
 $stmt->execute([$hashedNew, $userId]);
 
 sendResponse(200, 'success', 'Password berhasil diubah');

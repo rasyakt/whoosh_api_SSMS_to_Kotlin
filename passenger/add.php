@@ -51,7 +51,6 @@ if ($existing) {
 $sql = "INSERT INTO passengers 
     (user_id, name, identity_no, gender, date_of_birth, passenger_type, 
      discount_type, country, document_type, expiry_date, whatsapp, email, is_saved)
-    OUTPUT INSERTED.id
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = $conn->prepare($sql);
@@ -60,9 +59,9 @@ $stmt->execute([
     $discountType, $country, $documentType, $expiryDate, $whatsapp, $email, $isSaved
 ]);
 
-$row = $stmt->fetch();
+$newPassengerId = (int) $conn->lastInsertId();
 
 sendResponse(201, 'success', 'Penumpang berhasil ditambahkan', [
-    'id' => (int) $row['id'],
+    'id'   => $newPassengerId,
     'name' => $name
 ]);

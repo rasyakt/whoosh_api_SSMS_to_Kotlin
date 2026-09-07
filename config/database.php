@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// Database Configuration - SQL Server via PDO
+// Database Configuration - MySQL via PDO (Default for XAMPP)
 // ============================================================
 
 header('Content-Type: application/json; charset=utf-8');
@@ -9,32 +9,33 @@ header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
 
 // Handle preflight
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
 }
 
-$serverName = "HYPE\SQLEXPRESS";
-$database   = "whoossh_db";
-$username   = "sa";
-$password   = "12345";
+// Konfigurasi MySQL XAMPP
+$host     = "127.0.0.1";
+$database = "whoossh_db";
+$username = "root";
+$password = ""; // Default XAMPP adalah kosong
 
 try {
     $conn = new PDO(
-        "sqlsrv:Server=$serverName;Database=$database;TrustServerCertificate=yes",
+        "mysql:host=$host;dbname=$database;charset=utf8mb4",
         $username,
         $password,
         [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::SQLSRV_ATTR_ENCODING => PDO::SQLSRV_ENCODING_UTF8
+            PDO::ATTR_EMULATE_PREPARES   => false,
         ]
     );
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode([
-        'status' => 'error',
-        'message' => 'Koneksi database gagal: ' . $e->getMessage()
+        'status'  => 'error',
+        'message' => 'Koneksi database MySQL gagal: ' . $e->getMessage()
     ]);
     exit();
 }

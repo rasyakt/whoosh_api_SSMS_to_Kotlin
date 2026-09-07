@@ -37,7 +37,7 @@ if ($stmt->fetch()) {
 }
 
 // Update user
-$stmt = $conn->prepare("UPDATE users SET name = ?, email = ?, phone = ?, updated_at = GETDATE() WHERE id = ?");
+$stmt = $conn->prepare("UPDATE users SET name = ?, email = ?, phone = ?, updated_at = NOW() WHERE id = ?");
 $stmt->execute([$name, $email, $phone, $userId]);
 
 if ($stmt->rowCount() === 0) {

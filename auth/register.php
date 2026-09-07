@@ -37,12 +37,11 @@ if ($stmt->fetch()) {
     sendResponse(409, 'error', 'Email sudah terdaftar');
 }
 
-// Hash password & insert with OUTPUT to get the new ID
+// Hash password & insert user
 $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
-$stmt = $conn->prepare("INSERT INTO users (name, email, phone, password) OUTPUT INSERTED.id VALUES (?, ?, ?, ?)");
+$stmt = $conn->prepare("INSERT INTO users (name, email, phone, password) VALUES (?, ?, ?, ?)");
 $stmt->execute([$name, $email, $phone, $hashedPassword]);
-$row = $stmt->fetch();
-$userId = $row['id'];
+$userId = (int) $conn->lastInsertId();
 
 sendResponse(201, 'success', 'Registrasi berhasil', [
     'id'    => (int) $userId,

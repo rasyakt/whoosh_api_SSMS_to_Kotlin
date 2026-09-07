@@ -16,15 +16,15 @@ if (!isset($_GET['confirm']) || $_GET['confirm'] !== 'yes') {
 try {
     // 1. Hapus data dari booking_passengers terlebih dahulu (karena ada FK ke bookings)
     $conn->exec("DELETE FROM booking_passengers");
-    $conn->exec("DBCC CHECKIDENT ('booking_passengers', RESEED, 0)");
+    $conn->exec("ALTER TABLE booking_passengers AUTO_INCREMENT = 1");
 
     // 2. Hapus data dari bookings
     $conn->exec("DELETE FROM bookings");
-    $conn->exec("DBCC CHECKIDENT ('bookings', RESEED, 0)");
+    $conn->exec("ALTER TABLE bookings AUTO_INCREMENT = 1");
 
     // 3. Hapus data dari passengers
     $conn->exec("DELETE FROM passengers");
-    $conn->exec("DBCC CHECKIDENT ('passengers', RESEED, 0)");
+    $conn->exec("ALTER TABLE passengers AUTO_INCREMENT = 1");
 
     echo "<h3>Berhasil!</h3>";
     echo "Data hasil pengetesan telah dibersihkan:<br>";

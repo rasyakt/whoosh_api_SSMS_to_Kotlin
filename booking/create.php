@@ -48,6 +48,8 @@ if ($stmt->fetch()) {
     sendResponse(409, 'error', 'Booking code sudah ada');
 }
 
+$bookingId = 0;
+
 try {
     $conn->beginTransaction();
 
@@ -56,7 +58,6 @@ try {
          departure_time, arrival_time, duration, coach_class, ticket_count, 
          price_per_ticket, total_price, selected_carriage, selected_seats, 
          is_used, is_paid, booking_timestamp) 
-        OUTPUT INSERTED.id
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)";
 
     $stmt = $conn->prepare($sql);
@@ -67,9 +68,7 @@ try {
         $isPaid, $bookingTimestamp
     ]);
 
-    // Get inserted ID from OUTPUT clause
-    $row = $stmt->fetch();
-    $bookingId = (int) $row['id'];
+    $bookingId = (int) $conn->lastInsertId();
 
     // Handle Passengers list if provided
     $passengers = $input['passengers'] ?? [];
